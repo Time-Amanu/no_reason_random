@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHER // DRIFT — Kinetic Time-Slicing Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Top HUD -->
+    <div id="hud" class="hud hidden">
+      <div class="hud-left">
+        <div class="hud-stat">
+          <span class="label">SCORE</span>
+          <span id="hud-score" class="value">000,000</span>
+        </div>
+        <div class="hud-stat">
+          <span class="label">COMBO</span>
+          <span id="hud-combo" class="value accent">x1</span>
+        </div>
+        <div class="hud-stat">
+          <span class="label">WAVE</span>
+          <span id="hud-wave" class="value">01</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div id="boss-bar-wrap" class="boss-bar-wrap hidden">
+          <span class="boss-label">ARCHITECT // CLASS-V</span>
+          <div class="bar-track boss-track">
+            <div id="boss-hp-fill" class="bar-fill boss-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="bar-group">
+          <div class="bar-header">
+            <span>HULL</span>
+            <span id="hud-hp-text">100 / 100</span>
+          </div>
+          <div class="bar-track">
+            <div id="hud-hp-fill" class="bar-fill hp-fill"></div>
+          </div>
+        </div>
+
+        <div class="bar-group">
+          <div class="bar-header">
+            <span>CHRONO</span>
+            <span id="hud-chrono-text">100%</span>
+          </div>
+          <div class="bar-track">
+            <div id="hud-chrono-fill" class="bar-fill chrono-fill"></div>
+          </div>
+        </div>
+
+        <div class="bar-group">
+          <div class="bar-header">
+            <span>NOVA [Q]</span>
+            <span id="hud-nova-text">0%</span>
+          </div>
+          <div class="bar-track">
+            <div id="hud-nova-fill" class="bar-fill nova-fill"></div>
+          </div>
+        </div>
+
+        <button id="btn-mute" class="icon-btn" title="Toggle Audio [M]">🔊</button>
+      </div>
+    </div>
+
+    <!-- Title Overlay -->
+    <div id="overlay-title" class="overlay">
+      <div class="panel title-panel">
+        <div class="badge">KINETIC ARENA ROGUELITE</div>
+        <h1 class="game-title">AETHER <span class="slash">//</span> DRIFT</h1>
+        <p class="subtitle">Bend time. Slice through fire. Reflect the storm.</p>
+
+        <div class="controls-grid">
+          <div class="control-item"><kbd>W A S D</kbd><span>Thrusters</span></div>
+          <div class="control-item"><kbd>LMB</kbd><span>Pulse Cannon</span></div>
+          <div class="control-item"><kbd>SPACE</kbd><span>Phase Dash &amp; Reflect</span></div>
+          <div class="control-item"><kbd>SHIFT / RMB</kbd><span>Chrono-Shift (Slow Time)</span></div>
+          <div class="control-item"><kbd>Q</kbd><span>Nova Overdrive</span></div>
+          <div class="control-item"><kbd>ESC</kbd><span>Pause</span></div>
+        </div>
+
+        <div class="best-row">
+          <span>BEST SCORE: <strong id="title-best-score">0</strong></span>
+          <span>MAX WAVE: <strong id="title-best-wave">0</strong></span>
+        </div>
+
+        <button id="btn-start" class="primary-btn">INITIATE RUN</button>
+      </div>
+    </div>
+
+    <!-- Upgrade Selection Overlay -->
+    <div id="overlay-upgrade" class="overlay hidden">
+      <div class="panel upgrade-panel">
+        <div class="badge">WAVE CLEARED</div>
+        <h2 class="panel-title">SELECT SYSTEM MODULE</h2>
+        <div id="upgrade-cards" class="upgrade-cards"></div>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="overlay-pause" class="overlay hidden">
+      <div class="panel small-panel">
+        <h2 class="panel-title">SYSTEM PAUSED</h2>
+        <div class="btn-stack">
+          <button id="btn-resume" class="primary-btn">RESUME</button>
+          <button id="btn-restart-pause" class="secondary-btn">RESTART RUN</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="overlay-gameover" class="overlay hidden">
+      <div class="panel small-panel">
+        <div class="badge danger">HULL BREACHED</div>
+        <h2 class="panel-title">SIGNAL LOST</h2>
+        <div class="stats-summary">
+          <div class="summary-row"><span>FINAL SCORE</span><strong id="go-score">0</strong></div>
+          <div class="summary-row"><span>WAVE REACHED</span><strong id="go-wave">1</strong></div>
+          <div class="summary-row"><span>PEAK COMBO</span><strong id="go-combo">x1</strong></div>
+          <div class="summary-row"><span>HIGH SCORE</span><strong id="go-best">0</strong></div>
+        </div>
+        <button id="btn-restart" class="primary-btn">REBOOT [R]</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
